@@ -1,9 +1,9 @@
 package com.automata.automata_core.controller;
 
 import com.automata.automata_core.dto.connector.ConnectorAuthResponse;
-import com.automata.automata_core.dto.connector.ConnectorCreateRequest;
-import com.automata.automata_core.service.connectorAuth.ConnectorAuthService;
-import com.automata.automata_core.service.connectorAuth.serviceImpl.ConnectorAuthServiceImpl;
+import com.automata.automata_core.dto.connector.ConnectorPayload;
+import com.automata.automata_core.service.connector.ConnectorAuthService;
+import com.automata.automata_core.service.connector.ConnectorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,11 +13,12 @@ import org.springframework.web.bind.annotation.*;
 public class ConnectorAuthController {
 
     private final ConnectorAuthService connectorAuthService;
+    private final ConnectorService connectorService;
 
     @PostMapping(value = "/github")
-    public ConnectorAuthResponse githubConnectorAuth(@RequestBody ConnectorCreateRequest connectorCreateRequest) {
+    public ConnectorAuthResponse githubConnectorAuth(@RequestBody ConnectorPayload connectorPayload) {
 
-        return connectorAuthService.createGithubUrl(connectorCreateRequest);
+        return connectorAuthService.createGithubUrl(connectorPayload);
 
     }
 
@@ -25,7 +26,7 @@ public class ConnectorAuthController {
     public void githubCallbackController(@RequestParam("installation_id") Long installationId,
                                          @RequestParam(value = "setup_action", required = false) String setupAction, @RequestParam(value="state") String state) {
 
-        System.out.println("User redirected after github app installation");
+        connectorService.saveInstallationId(String.valueOf(installationId),state);
     }
 
 }

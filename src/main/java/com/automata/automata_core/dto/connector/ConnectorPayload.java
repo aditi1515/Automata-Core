@@ -4,7 +4,7 @@ import com.automata.automata_core.ENUM.ConnectorType;
 import lombok.Data;
 
 @Data
-public class ConnectorCreateRequest {
+public class ConnectorPayload {
 
     private String connectorName;
     private ConnectorType connectorType;
