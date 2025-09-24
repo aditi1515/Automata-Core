@@ -1,5 +1,6 @@
 package com.automata.automata_core.Entities;
 
+import com.automata.automata_core.ENUM.ConnectorStatus;
 import com.automata.automata_core.ENUM.ConnectorType;
 import com.vladmihalcea.hibernate.type.json.JsonType;
 import jakarta.persistence.*;
@@ -26,6 +27,10 @@ public class Connector {
     @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
     private ConnectorType type;
+
+    @Enumerated(value = EnumType.STRING)
+    @Column(nullable = false,columnDefinition = "connector_status Default 'INITIAL'")
+    private ConnectorStatus status;
 
     @Type(JsonType.class)  // Hibernate knows this is JSONB
     @Column(columnDefinition = "JSONB")
