@@ -1,5 +1,6 @@
 package com.automata.automata_core.service.connector.serviceImpl;
 
+import com.automata.automata_core.ENUM.ConnectorStatus;
 import com.automata.automata_core.ENUM.MetaDataKeys;
 import com.automata.automata_core.Entities.Connector;
 import com.automata.automata_core.dto.connector.CreateConnectorRequest;
@@ -29,6 +30,7 @@ public class GithubConnectorServiceImpl implements ConnectorService {
         connector.setMetaData(metaData);
 
 
+
         return this.connectorRepository.save(connector).getId();
     }
 
@@ -41,6 +43,7 @@ public class GithubConnectorServiceImpl implements ConnectorService {
         }
         Connector connector = connectorOptional.get();
         connector.getMetaData().put(String.valueOf(MetaDataKeys.GITHUB_INSTALLATION_ID),installationId);
+        connector.setStatus(ConnectorStatus.ACTIVE);
 
         this.connectorRepository.save(connector);
     }
