@@ -6,9 +6,9 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data //TODO: Study this
-public class GithubIssueCreatedTrigger extends Trigger {
+public class GithubIssueCreatedTrigger extends TriggerRequest {
 
-String repoName;
+private String repoName;
 
 
 }
