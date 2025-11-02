@@ -8,6 +8,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Data
@@ -20,11 +22,14 @@ public class Workflow {
     @Column(nullable = false)
     private String name;
 
-    @Column(columnDefinition = "workflow_status 'INITIAL'")
+    @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
-    public WorkflowStatus status;
+    private WorkflowStatus status = WorkflowStatus.INITIAl;
 
     //TODO: add trigger and actions
+
+    @OneToMany(mappedBy = "workflow")
+    private List<Trigger> triggers = new ArrayList<>();
 
     @CreationTimestamp
     private Instant createdAt;

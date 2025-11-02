@@ -29,12 +29,13 @@ public class Connector {
     private ConnectorType type;
 
     @Enumerated(value = EnumType.STRING)
-    @Column(nullable = false,columnDefinition = "connector_status Default 'INITIAL'")
-    private ConnectorStatus status;
+    @Column(nullable = false)
+    private ConnectorStatus status = ConnectorStatus.INITIAL;
 
     @Type(JsonType.class)  // Hibernate knows this is JSONB
     @Column(columnDefinition = "JSONB")
     private HashMap<String, String> metaData = new HashMap<>();
+
     @Column
     @CreationTimestamp
     private Instant createdAt;
